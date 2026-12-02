@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Trainee details | ITI Attendance{% endblock %}
+{% block content %}<div class="form-panel"><h1 class="page-title mb-1">{{ 'Edit trainee' if trainee else 'Add trainee' }}</h1><p class="text-muted mb-4">Enter the trainee's institute details.</p>
+<form method="post" class="card border-0 shadow-sm"><div class="card-body p-4"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="row g-3">
+{% for key,label,placeholder in [('roll_no','Roll number','e.g. COPA-2026-001'),('full_name','Full name','Trainee full name'),('trade','Trade','COPA'),('batch','Batch','2026-2027'),('phone','Phone number','Optional contact number')] %}
+<div class="col-md-6"><label class="form-label">{{ label }}</label><input class="form-control" name="{{ key }}" value="{{ trainee[key] if trainee else '' }}" placeholder="{{ placeholder }}" {% if key != 'phone' %}required{% endif %}></div>
+{% endfor %}</div><div class="mt-4 d-flex gap-2"><button class="btn btn-primary">Save trainee</button><a class="btn btn-light" href="{{ url_for('trainees') }}">Cancel</a></div></div></form></div>{% endblock %}

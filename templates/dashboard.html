@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard | ITI Attendance{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4"><div><h1 class="page-title">Dashboard</h1><p class="text-muted mb-0">Institute attendance overview · {{ today }}</p></div><a class="btn btn-primary mt-2" href="{{ url_for('attendance') }}">+ Mark attendance</a></div>
+<div class="row g-3 mb-4">
+<div class="col-6 col-lg-3"><div class="stat-card"><span>Active trainees</span><strong>{{ total }}</strong></div></div>
+<div class="col-6 col-lg-3"><div class="stat-card"><span>Records today</span><strong>{{ marked }}</strong></div></div>
+<div class="col-6 col-lg-3"><div class="stat-card"><span>Present today</span><strong class="text-success">{{ present }}</strong></div></div>
+<div class="col-6 col-lg-3"><div class="stat-card"><span>Absent today</span><strong class="text-danger">{{ absent }}</strong></div></div>
+</div>
+<div class="card border-0 shadow-sm"><div class="card-body"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0">Recent attendance entries</h5><a href="{{ url_for('reports') }}">View reports</a></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Roll No.</th><th>Trainee</th><th>Trade</th><th>Status</th></tr></thead><tbody>
+{% for r in recent %}<tr><td>{{ r.attendance_date }}</td><td>{{ r.roll_no }}</td><td>{{ r.full_name }}</td><td>{{ r.trade }}</td><td><span class="status status-{{ r.status|lower }}">{{ r.status }}</span></td></tr>{% else %}<tr><td colspan="5" class="text-center text-muted py-4">No attendance entries yet.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}
